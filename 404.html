@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Routing...</title>
+    <script>
+        // 1. Grab the path the user was trying to reach (e.g., "/en/opendott/thesis")
+        var path = window.location.pathname;
+        
+        // 2. Strip out the legacy Wiki.js language prefix if it exists
+        if (path.startsWith('/en/')) {
+            path = path.replace('/en/', '/');
+        }
+        
+        // 3. Reconstruct the proper Hugo URL
+        // It takes https://reuse.city/wiki and appends the cleaned path
+        var newUrl = "https://reuse.city/wiki" + path;
+        
+        // 4. Preserve any #anchors or ?search parameters just in case
+        newUrl += window.location.search + window.location.hash;
+        
+        // 5. Execute the redirect immediately
+        window.location.replace(newUrl);
+    </script>
+</head>
+<body>
+    <p>Reconnecting the archives... If you are not redirected automatically, <a href="https://reuse.city/wiki/">click here</a>.</p>
+</body>
+</html>
